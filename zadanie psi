@@ -1,0 +1,27 @@
+1. Analiza cech
+Drzewo decyzyjne najlepiej rozpocząć od sprawdzenia pogody, ponieważ w warunkach słonecznych od razu otrzymamy "nie" bez sprawdzenia innych czynników. Przy pogodzie pochmurnej analizujemy siłę wiatru z granicą 20km/h, jeśli wiatr przekracza tą granicę otrzymujemy decyzję "nie", natomiast przy niższej lub równej sile otrzymujemy "tak". W przypadku deszczowej pogody sprawdzamy temperaturę, jeśli wynosi ona mniej niż 15°C odpowiedzią jest "nie", a jeśli będzie ona wynosiła powyżej lub równo 15°C przechodzimy do etapu gdzie sprawdzamy ponownie siłę wiatru z progiem 20km/h. W taki sposób uwzględniamy sytuację z wysokimi temperaturami, opadami deszczu i silnego wiatru wykorzystując jak najmniejszą ilość kroków.
+
+2. Fakty z danymi 
+przyklad(cechy(slonecznie, 26, 8),  nie).
+przyklad(cechy(slonecznie, 28, 25), nie).
+przyklad(cechy(slonecznie, 16, 12), nie).
+
+przyklad(cechy(pochmurnie, 22, 10), tak).
+przyklad(cechy(pochmurnie, 17, 14), tak).
+przyklad(cechy(pochmurnie, 19, 27), nie).
+
+przyklad(cechy(deszczowo,  18, 9),  tak).
+przyklad(cechy(deszczowo,  20, 11), tak).
+przyklad(cechy(deszczowo,  11, 8),  nie).
+przyklad(cechy(deszczowo,  13, 29), nie).
+
+3. Predykcja
+predykuj(cechy(slonecznie, _, _), nie).
+
+predykuj(cechy(pochmurnie, _, Wiatr), nie) :- Wiatr > 20, !.
+predykuj(cechy(pochmurnie, _, Wiatr), tak) :- Wiatr =< 20.
+
+predykuj(cechy(deszczowo, Temp, _), nie) :- Temp < 15, !.
+
+predykuj(cechy(deszczowo, Temp, Wiatr), nie) :- Temp >= 15, Wiatr > 20, !.
+predykuj(cechy(deszczowo, Temp, Wiatr), tak) :- Temp >= 15, Wiatr =< 20.
